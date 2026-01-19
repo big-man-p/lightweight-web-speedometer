@@ -1,5 +1,5 @@
 :root {
-  --glow-colour: rgb(17, 0, 255);
+  --glow-colour: rgb(255, 255, 255);
   --glow-intensity: 2;
   --text-glow: 0 0 calc(var(--glow-intensity) *  0.3rem) #fff,
                0 0 calc(var(--glow-intensity) *  0.6rem) #fff,
@@ -13,9 +13,12 @@
 
 body {
   background-color: black;
-  background: radial-gradient(at top,
-                            rgba(0, 0, 255, 1) 0%,
-                            rgba(0, 0, 0, 1)  80%);
+  background: radial-gradient(circle at top,
+                            #025A5D 0%,
+                            #001A4B 70%,
+                            #0059FF 70%,
+                            #0A0237 75%,
+                            #0A0112 100%);
   color: white;
   font-family: Arial, Helvetica, sans-serif;
   height: 100dvh;
@@ -40,8 +43,30 @@ p {
   gap: 1rem;
 }
 
+.unit_selector {
+  margin: auto auto 2rem auto;
+  width: fit-content;
+  display: flex;
+  gap: 2rem;
+  padding: 1.4rem 2rem;
+  background-color: #ffffff25;
+  border: solid 1px #ffffff70;
+  border-radius: 999rem;
+  backdrop-filter: blur(2rem);
+}
+
 #speedDisplay {
   font-size: 16rem;
+}
+
+#unit_bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #ffffff7e;
+  height: 100%;
+  width: 40%;
+  border-radius: 999rem;
 }
 
 @media only screen and (max-width: 48rem) {

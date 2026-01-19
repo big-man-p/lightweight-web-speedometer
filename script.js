@@ -20,36 +20,6 @@ let timeout_id        = 0;
 
 /**
  * 
- * @param {number} hue 0 - 360
- * @param {number} brightness 
- */
-function set_atmosphere_colour(hue, brightness) {
-  if (hue < 0) hue = 0;
-  if (hue > 359) hue = 359;
-  speed_display.style.textShadow    = `0 0 calc(${brightness} *  0.3rem) #fff,
-                                       0 0 calc(${brightness} *  0.6rem) #fff,
-                                       0 0 calc(${brightness} *    1rem) #fff,
-                                       0 0 calc(${brightness} * 1.25rem)  hsl(${hue}, 100%, 50%),
-                                       0 0 calc(${brightness} *  1.8rem)  hsl(${hue}, 100%, 50%),
-                                       0 0 calc(${brightness} *  2.5rem)  hsl(${hue}, 100%, 50%),
-                                       0 0 calc(${brightness} *  3.5rem)  hsl(${hue}, 100%, 50%),
-                                       0 0 calc(${brightness} *  4.6rem)  hsl(${hue}, 100%, 50%);`;
-  alert_display.style.textShadow    = `0 0 calc(${brightness} *  0.3rem) #fff,
-                                       0 0 calc(${brightness} *  0.6rem) #fff,
-                                       0 0 calc(${brightness} *    1rem) #fff,
-                                       0 0 calc(${brightness} * 1.25rem)  hsl(${hue}, 100%, 50%),
-                                       0 0 calc(${brightness} *  1.8rem)  hsl(${hue}, 100%, 50%),
-                                       0 0 calc(${brightness} *  2.5rem)  hsl(${hue}, 100%, 50%),
-                                       0 0 calc(${brightness} *  3.5rem)  hsl(${hue}, 100%, 50%),
-                                       0 0 calc(${brightness} *  4.6rem)  hsl(${hue}, 100%, 50%);`;
-  viewport.style.background        =  `radial-gradient(at top,
-                                       hsl(${hue}, 100.00%, 50.00%) 0%,
-                                     hsl(0, 0.00%, 0.00%)  80%);`
-  
-}
-
-/**
- * 
  * @param {GeolocationPosition} position 
  */
 function success(position) {
@@ -68,7 +38,6 @@ function success(position) {
 function failure(err) {
   speed_display.innerHTML = "---";
   alert_display.innerHTML = err.message;
-  set_atmosphere_colour(0);
 }
 
 function lerp_to_next() {
@@ -126,7 +95,6 @@ function calculate_speed() {
 
   // lerp_to_next();
   speed_display.innerHTML = next_speed;
-  set_atmosphere_colour(0, 2);
 }
 
 /**
